@@ -18,12 +18,13 @@ conda install -c conda-forge jupyterlab  # if you want jupyterlab
 ```
 
 
-Install `nb_conda_kernels` in the server conda environment,:
+## Using conda environments as jupyter kernels
+
+Install `nb_conda_kernels` in the server conda environment:
 ```
+source activate jupyter-env
 conda install -c conda-forge nb_conda_kernels
 ```
-
-## Using conda environments as jupyter kernels
 
 In each of the conda environments that you want to have available in the notebook server, install `ipykernel`
 
