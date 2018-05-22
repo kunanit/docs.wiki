@@ -1,5 +1,3 @@
-# Jupyter kernel tricks
-
 You could just install jupyter in each environment and launch jupyter server directly from the environment, but:
 * You may have server customizations like nb-extensions or s3 storage that would be lost when creating a new jupyter environment
 * You don't want to launch a new jupyter server for every environment
