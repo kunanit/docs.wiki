@@ -1,9 +1,10 @@
 You could just install jupyter in each environment and launch jupyter server directly from the environment, but:
 * You may have server customizations like nb-extensions or s3 storage that would be lost when creating a new jupyter environment
 * You don't want to launch a new jupyter server for every environment
-* You don't want to include jupyter dependencies in the environment (e.g. docker image)
+* You don't want to introduce large jupyter dependencies in the environment
+* You don't want to have to set up port forwarding to access a jupyter server running inside a docker container
 
-Desired result: one jupyter server can access multiple kernels, each corresponding to a different conda environment or docker container
+Desired result: run one jupyter server that can access multiple kernels, each corresponding to different conda environments or docker images.
 
 ![](https://lh6.googleusercontent.com/hc0gehPjJhzyYoaGyAXEv67WubP8XOyyx11902JADJ41PZjsQ365R0zyCqA0D9FVoa3Oq36iKmmF08sN81ojdZ92jwjNwKS_dElnj84tDjNjQVcYpSntuz1M5qb-LH8wqqRprznt)
 
@@ -36,10 +37,7 @@ conda install ipykernel
 Restart/refresh the browser if Jupyter is open, and your new kernel should be available to use.
 
 ### Doc references:
-[https://github.com/Anaconda-Platform/anaconda-nb-extensions](https://github.com/Anaconda-Platform/anaconda-nb-extensions)
-[https://anaconda.org/anaconda-nb-extensions/nb_conda_kernels](https://anaconda.org/anaconda-nb-extensions/nb_conda_kernels)
- 
-
+* https://anaconda.org/anaconda-nb-extensions/nb_conda_kernels
 
 ## Using Docker python environment as a kernel
 
@@ -116,8 +114,8 @@ django.setup()
 Then you can use the Jupyter interface to do everything that you might otherwise do with `python manage.py shell`
  
 ### Reference docs
- [https://github.com/andyneff/docker_proxy_kernel](https://github.com/andyneff/docker_proxy_kernel)
-[https://github.com/clemsonciti/singularity-in-jupyter-notebook](https://github.com/clemsonciti/singularity-in-jupyter-notebook)
-[https://groups.google.com/forum/#!topic/jupyter/kQ9ZDX4rDEE](https://groups.google.com/forum/#!topic/jupyter/kQ9ZDX4rDEE)
-https://nteract.gitbooks.io/hydrogen/docs/Usage/RemoteKernelConnection.html
+* https://github.com/andyneff/docker_proxy_kernel
+* https://github.com/clemsonciti/singularity-in-jupyter-notebook
+* https://groups.google.com/forum/#!topic/jupyter/kQ9ZDX4rDEE
+* https://nteract.gitbooks.io/hydrogen/docs/Usage/RemoteKernelConnection.html
 
