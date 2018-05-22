@@ -102,8 +102,9 @@ Example:
 After adding the new kernel, you can check whether jupyter is able to detect it by running: `jupyter kernelspec list`
 
 ## Running django shell in docker kernel
+Useful if you have a dockerized django application, and want to inspect/debug with the jupyter interface instead of a normal interactive shell (i.e. `python manage.py shell`)
 
-Use the same kernel configuration as above, but at the beginning of the notebook use:
+Use the same kernel spec json configuration as above, and at the beginning of the notebook use:
 
 ```
 import os
