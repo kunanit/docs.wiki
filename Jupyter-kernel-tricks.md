@@ -102,9 +102,10 @@ Example:
 After adding the new kernel, you can check whether jupyter is able to detect it by running: `jupyter kernelspec list`
 
 ## Running django shell in docker kernel
-Useful if you have a dockerized django application, and want to inspect/debug with the jupyter interface instead of a normal interactive shell (i.e. `python manage.py shell`)
 
-Use the same kernel spec json configuration as above, and at the beginning of the notebook use:
+If your docker image runs a django application, you can use the jupyter interface instead of a regular interactive python shell (via `python manage.py shell`) by using the docker image as a kernel.
+
+As long as the working directory contains `manage.py`, the normal docker configuration and kernel spec can be used as shown above. At the beginning of the notebook, use the following to initialize the django environment:
 
 ```
 import os
@@ -112,7 +113,7 @@ os.environ['DJANGO_SETTINGS_MODULE'] = 'your.settings.file'
 import django
 django.setup()
 ```
-Then you can use the Jupyter interface to do everything that you might otherwise do with `python manage.py shell`
+Now you can import django models, query the database, etc.
  
 ### Reference docs
 * https://github.com/andyneff/docker_proxy_kernel
