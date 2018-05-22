@@ -38,7 +38,7 @@ jupyter lab --config=~/.jupyter/new_config_file.py
 
 ### Use s3 as notebook storage backend
 
-After creating your custom config:
+Modify the following values in the jupyter config file:
 
 ```
 c.NotebookApp.contents_manager_class = 's3contents.S3ContentsManager'
