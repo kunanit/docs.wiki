@@ -36,7 +36,7 @@ After making modifications, use the new configuration by specifying the config f
 jupyter lab --config=~/.jupyter/new_config_file.py
 ```
 
-### Use s3 as notebook storage backend
+## Use s3 as notebook storage backend
 
 Modify the following values in the jupyter config file:
 
