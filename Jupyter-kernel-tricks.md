@@ -114,10 +114,31 @@ import django
 django.setup()
 ```
 Now you can import django models, query the database, etc.
- 
-### Reference docs
+
+## Setting environment variables in docker kernel
+Add environment variables to docker run command via docker-kernel-proxy args in kernel json:
+
+Example:
+```
+{
+ "display_name": "my kernel",
+ "argv": [
+      "python", "-m", "docker_proxy_kernel",
+      "-f", "{connection_file}",
+      "--image", "myimage:latest",
+      "--cmd", "['python', '-m', 'ipykernel']",
+      "--",
+      "-e", "MY_VALUE=123",
+      "-e", "MY_OTHER_VAR=abc"
+ ],
+ "env": {},
+ "language": "python"
+}
+
+```
+
+## Reference docs
 * https://github.com/andyneff/docker_proxy_kernel
 * https://github.com/clemsonciti/singularity-in-jupyter-notebook
 * https://groups.google.com/forum/#!topic/jupyter/kQ9ZDX4rDEE
 * https://nteract.gitbooks.io/hydrogen/docs/Usage/RemoteKernelConnection.html
-
