@@ -39,10 +39,11 @@ Restart/refresh the browser if Jupyter is open, and your new kernel should be av
 ### Doc references:
 * https://anaconda.org/anaconda-nb-extensions/nb_conda_kernels
 
-## Using Docker python environment as a kernel
+## Using Docker python environment as a kernel 
+We can use andyneff's docker_proxy_kernel tool to create Jupyter kernels based on docker images.
+### Using docker_proxy_kernel
 
-
-### Install [docker_proxy_kernel]([https://github.com/andyneff/docker_proxy_kernel](https://github.com/andyneff/docker_proxy_kernel))
+#### Install [docker_proxy_kernel]([https://github.com/andyneff/docker_proxy_kernel](https://github.com/andyneff/docker_proxy_kernel))
 
 In the jupyter conda environment, install (from my modified github fork):
 
@@ -50,15 +51,16 @@ In the jupyter conda environment, install (from my modified github fork):
 pip install git+https://github.com/kunanit/docker_proxy_kernel@install-package
 ```
 
-### Install ipykernel in docker image
-Add to python requirements file if applicable, or include 
+#### Install ipykernel in docker image
+Slight modification of the docker image is required - ipykernel needs to be installed. Add to python requirements file if applicable, or create a child image using the original as a base image. 
+
+e.g. add this to the Dockerfile:
 ```
 RUN pip install ipykernel
 ```
-in the Dockerfile
   
   
-### Create a new kernel spec
+#### Create a new kernel spec
 
 In the [Jupyter kernel user location](http://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs) (e.g. `~/Library/Jupyter/kernels/` for Mac)
 1.  Create a kernel directory (e.g. `mkdir ~/Library/Jupyter/kernels/{folder}`)
@@ -101,7 +103,7 @@ Example:
 
 After adding the new kernel, you can check whether jupyter is able to detect it by running: `jupyter kernelspec list`
 
-## Running django shell in docker kernel
+### Running django shell in docker kernel
 
 If your docker image runs a django application, you can use the jupyter interface instead of a regular interactive python shell (via `python manage.py shell`) by using the docker image as a kernel.
 
@@ -115,8 +117,30 @@ django.setup()
 ```
 Now you can import django models, query the database, etc.
 
-## Setting environment variables in docker kernel
-Add environment variables to docker run command via docker-kernel-proxy args in kernel json:
+
+### Customizations
+Additional docker arguments that are normally inserted after the run sub-command but before the image name can be included after a "--". Some examples are below:
+
+#### Overriding entrypoint
+If the image already has an entrypoint, it needs to be overridden:
+```
+{
+ "display_name": "my kernel",
+ "argv": [
+      "python", "-m", "docker_proxy_kernel",
+      "-f", "{connection_file}",
+      "--image", "myimage:latest",
+      "--cmd", "['-m', 'ipykernel']",
+      "--",
+      "--entrypoint", "python",
+ ],
+ "env": {},
+ "language": "python"
+}
+```
+
+#### Setting environment variables in docker kernel
+Add environment variables to docker run command:
 
 Example:
 ```
