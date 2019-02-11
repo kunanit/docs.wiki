@@ -6,6 +6,8 @@ You could just install jupyter in each environment and launch jupyter server dir
 
 Desired result: run one jupyter server that can access multiple kernels, each corresponding to different conda environments or docker images.
 
+(Note: [this approach won't work if using rpy2/R](https://github.com/jupyter/notebook/issues/1841))
+
 ![](https://lh6.googleusercontent.com/hc0gehPjJhzyYoaGyAXEv67WubP8XOyyx11902JADJ41PZjsQ365R0zyCqA0D9FVoa3Oq36iKmmF08sN81ojdZ92jwjNwKS_dElnj84tDjNjQVcYpSntuz1M5qb-LH8wqqRprznt)
 
 
